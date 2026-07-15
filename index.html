@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPINSHOT Journal — The 360 Photo Booth Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/360degree.css">
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 1 1-6.36 2.64"/><path d="M12 3v4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="M8 10.8l8-4.6M8 13.2l8 4.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="8" r="2.6"/><path d="M15.5 14.2c2.6.5 4.5 2.5 4.5 5.8"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M8 6l1 2M16 6l-1 2"/></symbol>
+</svg>
+
+<!-- Global gradient def for the orbit progress ring -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="progGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0f8a"/>
+      <stop offset="100%" stop-color="#55d6e8"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-orbit"/></svg></div>
+      SPINSHOT <span class="mono" style="color:var(--muted); font-weight:400; font-size:12px; margin-left:2px;">/journal</span>
+    </div>
+    <div class="nav-links">
+      <a href="#history">History</a>
+      <a href="#types">Types</a>
+      <a href="#live">Live Demo</a>
+      <a href="#choosing">Choosing One</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="#live">Book a 360 rig ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> SPINSHOT JOURNAL · 360 PHOTO BOOTH GUIDE</span>
+      <h1>One spin.<br> Every <span>angle captured.</span></h1>
+      <p class="lead">Step onto the platform, strike a pose, and watch a camera orbit you at full speed — the 360 photo booth turns a single moment into a slow-motion, share-ready spin video guests can't stop rewatching.</p>
+      <div class="meta-row">
+        <span><svg class="icon" style="width:14px;height:14px"><use href="#i-clock"/></svg> 10 min read</span>
+        <span><svg class="icon" style="width:14px;height:14px"><use href="#i-orbit"/></svg> Event Tech</span>
+        <span><svg class="icon" style="width:14px;height:14px"><use href="#i-sparkle"/></svg> Buyer's Guide</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#live">Trigger a live spin <svg class="icon" style="width:16px;height:16px"><use href="#i-play"/></svg></a>
+        <a class="btn btn-ghost" href="#types">Explore the types</a>
+      </div>
+      <div class="tag-row">
+        <span class="pill">#360Booth</span>
+        <span class="pill">#SlowMoSpin</span>
+        <span class="pill">#EventEntertainment</span>
+      </div>
+    </div>
+
+    <div class="orbit-stage" id="heroStage">
+      <div class="orbit-float">
+        <div class="orbit-tilt" id="heroTilt">
+          <div class="orbit-floor"></div>
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring inner"></div>
+          <svg class="orbit-progress" id="heroProgress" viewBox="0 0 280 280"><circle cx="140" cy="140" r="131"/></svg>
+          <span class="orbit-led" style="top:2%; left:50%;"></span>
+          <span class="orbit-led" style="top:50%; right:2%; animation-delay:.5s;"></span>
+          <span class="orbit-led" style="bottom:2%; left:50%; animation-delay:1s;"></span>
+          <span class="orbit-led" style="top:50%; left:2%; animation-delay:1.5s;"></span>
+          <div class="spotlight-cone"></div>
+          <div class="orbit-pedestal"><svg class="orbit-guest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-user"/></svg></div>
+          <div class="orbit-pivot" id="heroPivot">
+            <div class="orbit-arm"><div class="orbit-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-camera"/></svg></div></div>
+          </div>
+          <div class="orbit-flash" id="heroFlash"></div>
+          <div class="rec-pill" id="heroRec"><span class="rec-dot"></span> TAP TO SPIN</div>
+          <div class="captured-badge" id="heroCaptured"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg> 360° Captured!</div>
+        </div>
+      </div>
+      <div class="orbit-caption mono">↗ move your cursor to tilt the rig</div>
+      <div class="capture-hint" onclick="triggerSpin('hero')"><svg class="icon" style="width:14px;height:14px"><use href="#i-orbit"/></svg> Click anywhere on the rig to spin it</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- DEFINITION -->
+<section id="definition">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow pink"><span class="dot"></span> Definition</span>
+      <h2>So, what exactly is a 360 photo booth?</h2>
+      <p>Drop the jargon and it comes down to one idea: instead of one flat photo, a camera circles a guest to capture every angle in a single smooth pass.</p>
+    </div>
+    <div class="def-card reveal">
+      <div>
+        <h3>A camera that orbits you, not the other way around.</h3>
+        <p>A 360 photo booth places a guest — or a small group — on a raised platform or floor mark, then sends a camera mounted on a motorized arm sweeping around them in a full circle. The camera shoots continuous slow-motion footage throughout the orbit rather than a single still frame.</p>
+        <p style="margin-top:14px;">Software then renders that footage into a short, loopable spin clip — the kind of dramatic freeze-and-rotate shot once reserved for movie special effects, now delivered to a phone within a minute of stepping off the platform.</p>
+      </div>
+      <ul class="def-list">
+        <li><svg class="icon" style="width:18px;height:18px"><use href="#i-check"/></svg> A motorized arm or platform that completes a full 360° orbit</li>
+        <li><svg class="icon" style="width:18px;height:18px"><use href="#i-check"/></svg> Continuous slow-motion capture during the spin</li>
+        <li><svg class="icon" style="width:18px;height:18px"><use href="#i-check"/></svg> Even LED ring lighting for consistent exposure at every angle</li>
+        <li><svg class="icon" style="width:18px;height:18px"><use href="#i-check"/></svg> Automated rendering into a shareable spin video</li>
+        <li><svg class="icon" style="width:18px;height:18px"><use href="#i-check"/></svg> Instant export to phones and event screens</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> History</span>
+      <h2>From bullet-time film sets to the party circuit</h2>
+      <p>The 360 photo booth owes its entire premise to a special-effects trick that once needed a warehouse full of cameras.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-year">1999</div>
+        <h4>"Bullet time" reaches the big screen</h4>
+        <p>A now-famous action film freezes a subject mid-motion while the camera angle sweeps around them — achieved with dozens of still cameras fired in rapid sequence around the set.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-year">Early 2000s</div>
+        <h4>Multi-camera rigs move into advertising</h4>
+        <p>TV commercials and product shoots adopt scaled-down versions of the same array technique for dramatic freeze-frame spins.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-year">2015</div>
+        <h4>A single arm replaces the camera array</h4>
+        <p>Event-friendly rigs swap dozens of fixed cameras for one camera on a motorized rotating arm, making the effect affordable and portable for parties.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-year">2017</div>
+        <h4>Slow motion and LED rings become standard</h4>
+        <p>Built-in slow-motion capture and ring lighting turn the raw spin into a genuinely cinematic clip, and the format catches on at weddings and red carpets.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-year">2019</div>
+        <h4>Instant editing and sharing arrive</h4>
+        <p>On-site software starts adding music, filters, and slow-mo effects automatically, delivering a finished clip within a minute of the spin.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-year">Today</div>
+        <h4>App-controlled speed and AI highlight edits</h4>
+        <p>Operators can trigger reverse spins, double passes, and variable speed from a tablet, while AI automatically picks the best frame for a cover thumbnail.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow pink"><span class="dot"></span> Mechanics</span>
+      <h2>How a 360 photo booth actually works</h2>
+      <p>Underneath the dramatic spin is a tightly timed sequence that takes just a few seconds start to finish.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step-card">
+        <div class="step-num mono">01</div>
+        <div class="step-icon"><svg class="icon"><use href="#i-users"/></svg></div>
+        <h4>Guests step onto the mark</h4>
+        <p>One or several guests take their spot at the center of the platform, guided by a floor marker or riser.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num mono">02</div>
+        <div class="step-icon"><svg class="icon"><use href="#i-clock"/></svg></div>
+        <h4>A countdown builds anticipation</h4>
+        <p>An operator or touchscreen counts down, giving guests a moment to strike their pose and hold still.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num mono">03</div>
+        <div class="step-icon"><svg class="icon"><use href="#i-orbit"/></svg></div>
+        <h4>The camera arm sweeps 360°</h4>
+        <p>The motorized arm orbits the platform in a single smooth pass while the camera films continuously.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num mono">04</div>
+        <div class="step-icon"><svg class="icon"><use href="#i-film"/></svg></div>
+        <h4>Footage renders automatically</h4>
+        <p>On-site software slows the clip down, adds music or filters, and stitches it into a finished spin video.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num mono">05</div>
+        <div class="step-icon"><svg class="icon"><use href="#i-share"/></svg></div>
+        <h4>It shares or prints</h4>
+        <p>A QR code delivers the video to a phone, or a printed frame from the clip rolls out as a keepsake.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section id="types">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Field Guide</span>
+      <h2>Six kinds of 360 photo booths</h2>
+      <p>"360 booth" now covers a real spread of rigs, from tiny tabletop turntables to full-body camera arrays.</p>
+    </div>
+    <div class="type-grid reveal">
+      <div class="type-card">
+        <div class="type-icon"><svg class="icon"><use href="#i-orbit"/></svg></div>
+        <h4>Platform 360 Booths</h4>
+        <p>The guest stands on a rotating platform while a fixed overhead camera films them turning in place.</p>
+      </div>
+      <div class="type-card">
+        <div class="type-icon"><svg class="icon"><use href="#i-camera"/></svg></div>
+        <h4>Orbit-Arm Booths</h4>
+        <p>The platform stays still and a motorized arm carries the camera in a full circle around the guest — the style shown above.</p>
+      </div>
+      <div class="type-card">
+        <div class="type-icon"><svg class="icon"><use href="#i-refresh"/></svg></div>
+        <h4>Handheld 360 Rigs</h4>
+        <p>A portable pole-mounted camera swept by an operator, built for tight spaces where a full rig won't fit.</p>
+      </div>
+      <div class="type-card">
+        <div class="type-icon"><svg class="icon"><use href="#i-users"/></svg></div>
+        <h4>Bullet-Time Camera Arrays</h4>
+        <p>Dozens of fixed cameras fire in rapid sequence around the subject, recreating the original film-set effect.</p>
+      </div>
+      <div class="type-card">
+        <div class="type-icon"><svg class="icon"><use href="#i-gauge"/></svg></div>
+        <h4>Mini Tabletop 360 Booths</h4>
+        <p>Small turntables built for products, bottles, or pets rather than full-sized guests.</p>
+      </div>
+      <div class="type-card">
+        <div class="type-icon"><svg class="icon"><use href="#i-sparkle"/></svg></div>
+        <h4>LED Arch 360 Booths</h4>
+        <p>A large ring or arch structure encases the guest, combining the orbit-arm capture with immersive lighting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- LIVE SETUP / SIGNATURE + VIDEO -->
+<section id="live">
+  <div class="wrap">
+    <div class="live-wrap reveal">
+      <div class="live-top">
+        <div>
+          <span class="eyebrow pink"><span class="dot"></span> Live Setup</span>
+          <h2 style="margin-top:16px; font-size:clamp(24px,3.2vw,32px);">A 360 rig, live at an event</h2>
+          <p style="color:var(--muted); max-width:520px; margin-top:12px;">Chasing ring lights, a camera arm that genuinely orbits the platform, and a progress ring that fills as it captures every angle — click it and watch a full spin happen in real time.</p>
+          <div class="live-badges">
+            <span class="badge"><svg><use href="#i-orbit"/></svg> Full 360° camera sweep</span>
+            <span class="badge"><svg><use href="#i-bolt"/></svg> Slow-motion capture</span>
+            <span class="badge"><svg><use href="#i-share"/></svg> Instant spin video</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="live-stage-outer">
+        <div class="orbit-stage" id="liveStage" style="height:420px;">
+          <div class="orbit-float" style="animation-duration:6.5s;">
+            <div class="orbit-tilt" id="liveTilt" style="width:250px; height:250px;">
+              <div class="orbit-floor"></div>
+              <div class="orbit-ring"></div>
+              <div class="orbit-ring inner"></div>
+              <svg class="orbit-progress" id="liveProgress" viewBox="0 0 250 250"><circle cx="125" cy="125" r="117"/></svg>
+              <span class="orbit-led" style="top:2%; left:50%;"></span>
+              <span class="orbit-led" style="top:50%; right:2%; animation-delay:.5s;"></span>
+              <span class="orbit-led" style="bottom:2%; left:50%; animation-delay:1s;"></span>
+              <span class="orbit-led" style="top:50%; left:2%; animation-delay:1.5s;"></span>
+              <div class="spotlight-cone"></div>
+              <div class="orbit-pedestal"><svg class="orbit-guest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-user"/></svg></div>
+              <div class="orbit-pivot" id="livePivot">
+                <div class="orbit-arm" style="width:112px;"><div class="orbit-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-camera"/></svg></div></div>
+              </div>
+              <div class="orbit-flash" id="liveFlash"></div>
+              <div class="rec-pill" id="liveRec"><span class="rec-dot"></span> TAP TO SPIN</div>
+              <div class="captured-badge" id="liveCaptured"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg> 360° Captured!</div>
+            </div>
+          </div>
+          <div class="capture-hint" onclick="triggerSpin('live')" style="margin-top:14px;"><svg class="icon" style="width:14px;height:14px"><use href="#i-orbit"/></svg> Click to trigger a full 360° spin</div>
+        </div>
+      </div>
+
+      <div class="video-shell">
+        <div class="ratio">
+          <!-- Demo video — swap the src below with your own 360 photo booth reel -->
+          <iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ" title="360 photo booth demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="video-caption">
+          <span>SPINSHOT · Live Session Reel</span>
+          <span class="live-dot"><span class="dot"></span> DEMO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section id="occasions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Occasions</span>
+      <h2>Where a 360 booth fits right in</h2>
+    </div>
+    <div class="chip-cloud reveal">
+      <span class="chip">Weddings</span>
+      <span class="chip">Red Carpet Premieres</span>
+      <span class="chip">Corporate Launches</span>
+      <span class="chip">Sweet 16s</span>
+      <span class="chip">Fashion Shows</span>
+      <span class="chip">Birthday Parties</span>
+      <span class="chip">Product Launches</span>
+      <span class="chip">Sports Events</span>
+      <span class="chip">Prom Nights</span>
+      <span class="chip">Brand Activations</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES + BUSINESS -->
+<section id="features">
+  <div class="wrap two-col">
+    <div class="reveal">
+      <span class="eyebrow pink"><span class="dot"></span> Built-in Intelligence</span>
+      <h2 style="margin-top:16px; font-size:26px;">What makes the spin feel cinematic</h2>
+      <p style="color:var(--muted); margin-top:12px; font-size:15px;">The details that separate a genuinely smooth 360 booth from a shaky handheld sweep.</p>
+      <ul class="feature-list" style="margin-top:24px;">
+        <li>
+          <div class="f-icon"><svg class="icon" style="width:17px;height:17px"><use href="#i-orbit"/></svg></div>
+          <div><h4>Motor-driven, constant-speed orbit</h4><p>A stepper motor keeps the arm moving at an even pace, avoiding the jitter of a hand-swept camera.</p></div>
+        </li>
+        <li>
+          <div class="f-icon"><svg class="icon" style="width:17px;height:17px"><use href="#i-bolt"/></svg></div>
+          <div><h4>High-frame-rate slow motion</h4><p>Footage is shot well above standard frame rate so the final clip can be slowed down smoothly.</p></div>
+        </li>
+        <li>
+          <div class="f-icon"><svg class="icon" style="width:17px;height:17px"><use href="#i-sparkle"/></svg></div>
+          <div><h4>Ring lighting for even exposure</h4><p>LED rings around the platform keep guests evenly lit from every angle of the orbit.</p></div>
+        </li>
+        <li>
+          <div class="f-icon"><svg class="icon" style="width:17px;height:17px"><use href="#i-refresh"/></svg></div>
+          <div><h4>Reverse and double-pass options</h4><p>Operators can trigger a return sweep or a second faster pass for extra drama.</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot"></span> For Brands &amp; Business</span>
+      <h2 style="margin-top:16px; font-size:26px;">Built to be shared, not just remembered</h2>
+      <p style="color:var(--muted); margin-top:12px; font-size:15px;">Few event formats travel as far on social media as a well-lit spin video.</p>
+      <ul class="feature-list" style="margin-top:24px;">
+        <li>
+          <div class="f-icon"><svg class="icon" style="width:17px;height:17px"><use href="#i-share"/></svg></div>
+          <div><h4>Instant, loop-ready video</h4><p>Clips are pre-formatted for Reels, TikTok, and Stories the moment they finish rendering.</p></div>
+        </li>
+        <li>
+          <div class="f-icon"><svg class="icon" style="width:17px;height:17px"><use href="#i-film"/></svg></div>
+          <div><h4>Branded intro and outro frames</h4><p>A logo bumper or tagline can bookend every spin video automatically.</p></div>
+        </li>
+        <li>
+          <div class="f-icon"><svg class="icon" style="width:17px;height:17px"><use href="#i-user"/></svg></div>
+          <div><h4>Guest data capture</h4><p>Optional opt-in flows collect emails or handles in exchange for the finished clip.</p></div>
+        </li>
+        <li>
+          <div class="f-icon"><svg class="icon" style="width:17px;height:17px"><use href="#i-orbit"/></svg></div>
+          <div><h4>A built-in crowd magnet</h4><p>The motion and lighting draw a natural audience, which tends to keep the line moving itself.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- CHOOSING -->
+<section id="choosing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow pink"><span class="dot"></span> Buyer's Guide</span>
+      <h2>Choosing the right 360 booth for your event</h2>
+      <p>Not every rig suits every venue. A few things worth checking before booking one.</p>
+    </div>
+    <div class="two-col reveal">
+      <div class="check-card">
+        <h3>Before you book</h3>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>Ceiling height and floor space for the arm's full sweep radius</span></div>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>Guest count and how many can safely stand on the platform at once</span></div>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>Indoor vs. outdoor power and a level, stable floor</span></div>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>Digital delivery vs. printed keepsakes from the clip</span></div>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>Whether an on-site operator is included with the rig</span></div>
+      </div>
+      <div class="check-card">
+        <h3>What a great setup looks like</h3>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>A smooth, consistent orbit speed with no visible jitter</span></div>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>Even ring lighting with no dark side during the spin</span></div>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>Fast on-site rendering, with clips ready in under a minute</span></div>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>Custom branded intro and outro frames on every clip</span></div>
+        <div class="check-item"><svg class="icon"><use href="#i-check"/></svg><span>Transparent pricing with a clear setup and safety plan</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUN FACTS -->
+<section id="facts">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Fun Facts</span>
+      <h2>A few things worth knowing</h2>
+    </div>
+    <div class="fact-grid reveal">
+      <div class="fact-card">
+        <div class="fact-num">100+</div>
+        <p>The original bullet-time effect needed well over a hundred fixed cameras — a single orbit-arm rig now recreates the same shot with one.</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">&lt;10s</div>
+        <p>A full 360° orbit on most modern rigs takes well under ten seconds from the first frame to the last.</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">360°</div>
+        <p>Every completed pass covers the full circle exactly once — the progress ring only lights up completely when the sweep is finished.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow pink"><span class="dot"></span> FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="reveal" style="max-width:760px;">
+      <div class="faq-item">
+        <button class="faq-q">How long does a full 360° spin take?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Most orbit-arm rigs complete a full sweep in well under ten seconds, though the rendered clip is usually slowed down for a more dramatic feel.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How much space does a 360 booth need?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Enough clear floor and ceiling height for the arm's full sweep radius — typically a few feet of clearance on every side of the platform.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can it do reverse spins or multiple passes?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes — most app-controlled rigs can trigger a return sweep or a second, faster pass for extra drama on request.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do guests need to stand perfectly still?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Not entirely — brief poses, jumps, or hair flips actually look great in slow motion, though very fast movement can blur.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Ready to bring a 360 photo booth to your event?</h2>
+      <p>From compact tabletop turntables to full orbit-arm rigs, there's a 360 setup built for every venue and every guest list.</p>
+      <a class="btn btn-primary" href="#live">Explore live setups</a>
+    </div>
+  </div>
+</section>
+
+<!-- MORE ARTICLES -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> More from SPINSHOT</span>
+      <h2 style="font-size:24px;">Keep exploring</h2>
+    </div>
+    <div class="more-grid reveal">
+      <div class="more-card">
+        <span class="eyebrow pink" style="font-size:10px;">Trends</span>
+        <h4 style="margin-top:12px;">Slow-Motion Music Sync: The New Standard for Spin Videos</h4>
+      </div>
+      <div class="more-card">
+        <span class="eyebrow" style="font-size:10px;">Planning</span>
+        <h4 style="margin-top:12px;">How Much Ceiling Height Does an Orbit-Arm Rig Really Need?</h4>
+      </div>
+      <div class="more-card">
+        <span class="eyebrow pink" style="font-size:10px;">Production</span>
+        <h4 style="margin-top:12px;">360 Booths vs. Mirror Booths: Which Wins the Room?</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-orbit"/></svg></div>
+        SPINSHOT
+      </div>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram"><svg class="icon" style="width:17px;height:17px"><use href="#i-camera"/></svg></a>
+        <a href="#" aria-label="Share"><svg class="icon" style="width:17px;height:17px"><use href="#i-share"/></svg></a>
+        <a href="#" aria-label="Watch"><svg class="icon" style="width:17px;height:17px"><use href="#i-play"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SPINSHOT Journal — A living guide to 360 photo booth culture.</span>
+      <span>Built for moments worth spinning around.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script/360degree.js"></script>
+
+</body>
+</html>
